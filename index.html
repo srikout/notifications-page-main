@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./src/output.css" />
+
+    <title>Frontend Mentor | Notifications page</title>
+  </head>
+  <body class="min-h-screen p-2 flex flex-col">
+    <main class="flex-1 bg-gray-200">
+      <header class="flex justify-between gap-2 px-3 py-1 bg-amber-200">
+        <div class="flex items-center">
+          <h1 class="text-lg font-bold mr-1">Notifications</h1>
+          <span
+            id="notification-count"
+            class="font-semibold bg-blue-950 text-sm text-white px-1.5 rounded-md"
+            >3</span
+          >
+        </div>
+        <button class="text-neutral-700 text-sm">Mark all as read</button>
+      </header>
+      <div class="notification-list"></div>
+    </main>
+    <footer class="w-full text-center attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#" class="font-mono">@srikout</a>.
+    </footer>
+  </body>
+</html>
