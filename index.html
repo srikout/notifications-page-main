@@ -23,20 +23,22 @@
 
     <title>Frontend Mentor | Notifications page</title>
   </head>
-  <body class="min-h-screen py-3 flex flex-col bg-stone-100">
+  <body class="min-h-screen flex flex-col pt-4 pb-2 bg-stone-100">
     <main
-      class="flex-1 max-w-96 md:max-w-3xl p-1 md:p-3 mx-auto border rounded-lg shadow-lg font-display bg-white"
+      class="flex-1 max-w-96 md:max-w-2xl p-1 md:p-3 mx-auto border border-gray-400 rounded-lg shadow-lg font-display bg-white"
     >
       <header class="flex justify-between gap-2 p-3 md:p-4">
         <div class="flex items-center">
           <h1 class="text-lg md:text-xl font-bold mr-1">Notifications</h1>
           <span
             id="notification-count"
-            class="font-semibold bg-blue-950 text-sm text-white px-2 rounded-md"
+            aria-live="polite"
+            class="font-semibold bg-blue-950 w-5 h-5 text-center text-sm text-white rounded-md"
             >3</span
           >
         </div>
         <button
+          id="mark-read"
           class="text-neutral-700 text-xs md:text-sm font-semibold hover:text-blue-900 cursor-pointer"
         >
           Mark all as read
@@ -173,7 +175,7 @@
         </li>
         <!--5-->
         <li
-          data-read="true"
+          data-read="false"
           class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
         >
           <div
@@ -190,8 +192,9 @@
           >
             <p>
               <a href="#" class="hover:text-blue-900 font-bold"
-                >Kimberly Smith </a
-              >commented on your picture
+                >Kimberly Smith</a
+              >
+              commented on your picture
               <span
                 class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
               ></span>
@@ -208,7 +211,7 @@
         </li>
         <!--6-->
         <li
-          data-read="true"
+          data-read="false"
           class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
         >
           <div
@@ -271,14 +274,21 @@
         <!--End of list-->
       </ul>
     </main>
-    <footer class="w-full mt-2 text-center attribution">
+    <footer class="w-full mt-4 text-center text-sm attribution">
       Challenge by
       <a
         href="https://www.frontendmentor.io?ref=challenge"
+        target="_blank"
         class="hover:text-blue-900"
         >Frontend Mentor</a
       >. Coded by
-      <a href="#" class="font-mono hover:text-blue-900">@srikout</a>.
+      <a
+        href="https://github.com/srikout"
+        target="_blank"
+        class="font-mono hover:text-blue-900"
+        >@srikout</a
+      >.
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
