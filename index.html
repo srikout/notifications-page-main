@@ -11,29 +11,274 @@
       sizes="32x32"
       href="./assets/images/favicon-32x32.png"
     />
+
+    <!--Font Family-->
     <link rel="stylesheet" href="./src/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
 
     <title>Frontend Mentor | Notifications page</title>
   </head>
-  <body class="min-h-screen p-2 flex flex-col">
-    <main class="flex-1 bg-gray-200">
-      <header class="flex justify-between gap-2 px-3 py-1 bg-amber-200">
+  <body class="min-h-screen py-3 flex flex-col bg-stone-100">
+    <main
+      class="flex-1 max-w-96 md:max-w-3xl p-1 md:p-3 mx-auto border rounded-lg shadow-lg font-display bg-white"
+    >
+      <header class="flex justify-between gap-2 p-3 md:p-4">
         <div class="flex items-center">
-          <h1 class="text-lg font-bold mr-1">Notifications</h1>
+          <h1 class="text-lg md:text-xl font-bold mr-1">Notifications</h1>
           <span
             id="notification-count"
-            class="font-semibold bg-blue-950 text-sm text-white px-1.5 rounded-md"
+            class="font-semibold bg-blue-950 text-sm text-white px-2 rounded-md"
             >3</span
           >
         </div>
-        <button class="text-neutral-700 text-sm">Mark all as read</button>
+        <button
+          class="text-neutral-700 text-xs md:text-sm font-semibold hover:text-blue-900 cursor-pointer"
+        >
+          Mark all as read
+        </button>
       </header>
-      <div class="notification-list"></div>
+      <ul
+        class="notification-list list-none p-2 flex flex-col gap-2 rounded-lg"
+      >
+        <!--Notifications-->
+        <li
+          data-read="false"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar rounded-full shrink-0 w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-mark-webber.webp"
+              alt="Mark Webber"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold">
+                Mark Webber
+              </a>
+              reacted to your recent post
+              <a
+                href="#"
+                class="font-semibold text-gray-500 hover:text-blue-900"
+                >My first tournament today!</a
+              >
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+
+            <span class="text-neutral-500">1m ago</span>
+          </div>
+        </li>
+
+        <li
+          data-read="false"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-angela-gray.webp"
+              alt="Angela Gray"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold">Angela Gray</a>
+              followed you
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+            <span class="text-neutral-500">5m ago</span>
+          </div>
+        </li>
+
+        <!--3-->
+        <li
+          data-read="false"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-jacob-thompson.webp"
+              alt="Jacob Thompson"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold"
+                >Jacob Thompson</a
+              >
+              has joined your group
+              <a href="#" class="text-gray-600 hover:text-blue-900 font-bold"
+                >Chess Club</a
+              >
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+
+            <span class="text-neutral-500">1 day ago</span>
+          </div>
+        </li>
+        <!--4-->
+        <li
+          data-read="true"
+          class="group notification p-3 rounded-md flex items-start gap-3 data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-rizky-hasanuddin.webp"
+              alt="Rizky Hassanuddin"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold"
+                >Rizky Hassanuddin</a
+              >
+              sent you a private message
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+            <span class="text-neutral-500">5 days ago</span>
+            <p
+              class="mt-2 border border-gray-400 p-3 text-sm md:text-base hover:cursor-pointer hover:bg-blue-100 text-gray-600"
+            >
+              <a href="#">
+                Hello, thanks for setting up the Chess Club. I've been a member
+                for a few weeks now and I'm already having lots of fun and
+                improving my game.</a
+              >
+            </p>
+          </div>
+        </li>
+        <!--5-->
+        <li
+          data-read="true"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-kimberly-smith.webp"
+              alt="Kimberly Smith"
+            />
+          </div>
+          <div
+            class="notif-text flex-1 shrink-0 flex flex-col text-sm md:text-base leading-snug"
+          >
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold"
+                >Kimberly Smith </a
+              >commented on your picture
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+            <span class="text-neutral-500">1 week ago</span>
+          </div>
+          <a href="#" class="w-10 h-10 ml-2 shrink-0">
+            <img
+              class="w-full h-full object-cover hover:outline hover:outline-blue-900"
+              src="./assets/images/image-chess.webp"
+              alt="Chess Board"
+            />
+          </a>
+        </li>
+        <!--6-->
+        <li
+          data-read="true"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-nathan-peterson.webp"
+              alt="Nathan Peterson"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold"
+                >Nathan Peterson</a
+              >
+              reacted to your recent post
+              <a
+                href="#"
+                class="text-gray-600 hover:text-blue-900 font-semibold"
+                >5 end game strategies to increase your win rate</a
+              >
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+            <span class="text-neutral-500">2 weeks ago</span>
+          </div>
+        </li>
+        <!--7-->
+        <li
+          data-read="true"
+          class="group notification p-3 flex items-start gap-3 rounded-md data-[read=false]:bg-blue-50 data-[read=false]:cursor-pointer"
+        >
+          <div
+            class="notif-avatar shrink-0 rounded-full w-10 h-10 md:w-11 md:h-11"
+          >
+            <img
+              class="object-cover w-full h-full"
+              src="./assets/images/avatar-anna-kim.webp"
+              alt="Anna Kim"
+            />
+          </div>
+          <div class="notif-text flex-col text-sm md:text-base leading-snug">
+            <p>
+              <a href="#" class="hover:text-blue-900 font-bold">Anna Kim</a>
+              left your group
+
+              <a href="#" class="text-gray-600 hover:text-blue-900 font-bold"
+                >Chess Club</a
+              >
+              <span
+                class="group-data-[read=true]:hidden inline-block w-2 h-2 ml-1 rounded-full bg-red-500"
+              ></span>
+            </p>
+            <span class="text-neutral-500">2 weeks ago</span>
+          </div>
+        </li>
+
+        <!--End of list-->
+      </ul>
     </main>
-    <footer class="w-full text-center attribution">
+    <footer class="w-full mt-2 text-center attribution">
       Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#" class="font-mono">@srikout</a>.
+      <a
+        href="https://www.frontendmentor.io?ref=challenge"
+        class="hover:text-blue-900"
+        >Frontend Mentor</a
+      >. Coded by
+      <a href="#" class="font-mono hover:text-blue-900">@srikout</a>.
     </footer>
   </body>
 </html>
